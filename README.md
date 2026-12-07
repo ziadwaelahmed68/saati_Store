@@ -1,245 +1,760 @@
-# 🛒 SAATI WATCHES | Secure Cloud Architecture & DevSecOps Pipeline
+# ⌚ SAATI STORE
+
+## Secure Cloud Applications, DevOps & Compliance by Design
+
+<p align="center">
+  <strong>A Secure, Scalable, Cloud-Native E-Commerce Platform Built on AWS.</strong>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Amazon_ECS-FF9900?style=for-the-badge&logo=amazonecs&logoColor=white" alt="Amazon ECS">
+  <img src="https://img.shields.io/badge/AWS_Fargate-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Fargate">
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/DevSecOps-8A2BE2?style=for-the-badge" alt="DevSecOps">
+  <img src="https://img.shields.io/badge/CloudFront-8C4FFF?style=for-the-badge&logo=amazoncloudfront&logoColor=white" alt="CloudFront">
+</p>
 
 
+## 📌 Table of Contents
 
+- [Project Overview](#project-overview)
+- [Project Screenshots](#project-screenshots)
+- [Project Objectives](#project-objectives)
+- [Architecture Overview](#architecture-overview)
+- [Technology Stack](#technology-stack)
+- [Technical Skills](#technical-skills)
+- [AWS Infrastructure](#aws-infrastructure)
+- [Application Architecture](#application-architecture)
+- [DevSecOps Pipeline](#devsecops-pipeline)
+- [Security Implementation](#security-implementation)
+- [Monitoring and Threat Detection](#monitoring-and-threat-detection)
+- [Deployment Workflow](#deployment-workflow)
+- [Project Structure](#project-structure)
+- [AWS Infrastructure Screenshots](#aws-infrastructure-screenshots)
+- [Project Status](#project-status)
+---
 
-![Saati Watches Architecture Diagram](https://github.com/user-attachments/assets/898469a5-1b86-4fee-8deb-0d3f78d3cd6e)
+<a id="project-overview"></a>
 
-A high-performance, secure, enterprise-grade e-commerce platform (**SAATI WATCHES**) designed for luxury timepiece retail. The platform is engineered using a decoupled **Microservices Architecture** on **Amazon Web Services (AWS)** in the **Frankfurt (`eu-central-1`)** region, incorporating modern **DevSecOps** practices, automated threat scanning, container signing, and zero-downtime rolling deployments.
+## 🚀 Project Overview
+
+SAATI STORE is a cloud-native e-commerce application designed to demonstrate the implementation of secure, scalable, and containerized applications using Amazon Web Services (AWS).
+
+The project combines cloud infrastructure, containerization, automated deployment, and DevSecOps security practices into a unified architecture.
+
+The backend is organized into four independent application services:
+
+- **Authentication Service:** Handles user authentication.
+- **Products Service:** Manages product-related operations.
+- **Images Service:** Handles product image operations.
+- **Orders Service:** Manages customer orders.
+
+The application services are deployed using Amazon ECS with AWS Fargate. An Application Load Balancer distributes incoming API requests between the backend services.
+
+Amazon CloudFront delivers frontend content, while Amazon S3 provides storage for frontend assets and product images.
+
+The project also incorporates automated security scanning, container image signing, CI/CD automation, infrastructure monitoring, and threat detection.
+
+### Project Information
+
+| Category | Details |
+|---|---|
+| Project Name | SAATI STORE |
+| Project Type | Cloud-Native E-Commerce |
+| Cloud Provider | Amazon Web Services |
+| AWS Region | Frankfurt |
+| Region Code | `eu-central-1` |
+| Compute Platform | Amazon ECS / AWS Fargate |
+| Containerization | Docker |
+| CI/CD Platform | GitHub Actions |
+| Security Approach | DevSecOps |
+
+[Back to Table of Contents](#table-of-contents)
 
 ---
 
-## 🎨 0. Frontend UI & Live Application Preview
+<a id="project-screenshots"></a>
 
-The platform provides a responsive, fast, and modern web user interface serving customers globally via CloudFront edge locations.
+## 🖥️ Project Screenshots
 
-![Saati Watches Live Frontend Application](https://github.com/user-attachments/assets/0744b3e2-831b-4d8b-944f-14c7b8d60439)
-![Saati Watches Live Frontend Application](https://github.com/user-attachments/assets/e997bc69-ceaa-49b7-9e3d-1eb3c7017514)
+This section showcases the SAATI STORE e-commerce application interface and its main features.
 
+### 1. Homepage
 
+<p align="center">
+  <img src="docs/application/homepage.png" alt="SAATI Store Homepage" width="100%">
+</p>
 
-### 🌟 Key End-User Features:
-* **Interactive Catalog & Showcase:** Real-time watch catalog rendering powered by CloudFront CDN and cached S3 static assets (`index.html`, `app.js`, `style.css`).
-* **Secure Authentication Flow:** Seamless user registration, sign-in, and session management integrated with **Amazon Cognito User Pools** and JWT validation.
-* **High-Speed Asset Delivery:** High-resolution product images served with minimal latency via **Amazon CloudFront** using **Origin Access Control (OAC)**.
-* **Dynamic Checkout & Order Tracking:** Interactive shopping cart, order placement, and live status tracking backed by serverless NoSQL tables on **Amazon DynamoDB**.
+### 2. Products Page
 
----
+<p align="center">
+  <img src="docs/application/products.png" alt="SAATI Store Products Page" width="100%">
+</p>
 
-## 📐 1. Cloud Architecture & Design Overview
+### 3. Product Details
 
-The architecture follows strict AWS Well-Architected Framework guidelines, emphasizing operational excellence, security, reliability, performance efficiency, and cost optimization.
+<p align="center">
+  <img src="docs/application/product-details.png" alt="SAATI Store Product Details" width="100%">
+</p>
 
-### 🔍 System Component Breakdown:
-* **Edge & Delivery Layer:** **Amazon CloudFront** acts as the primary global entry point, caching static web resources and proxying API traffic directly to backend services.
-* **Security & Perimeter Layer:** **AWS WAF** shields the application against web exploits (XSS, SQL Injection) and rate-limits traffic before reaching the load balancer.
-* **Compute Layer:** **Amazon ECS on AWS Fargate** hosts isolated containerized microservices across multiple Availability Zones without managing EC2 instances.
-* **Data & Storage Layer:** **Amazon DynamoDB** handles fast key-value data queries for users, products, and orders, while **Amazon S3** stores application source code and media.
+### 4. Shopping Cart
 
----
+<p align="center">
+  <img src="docs/application/cart.png" alt="SAATI Store Shopping Cart" width="100%">
+</p>
 
-## 🌐 2. VPC & Networking Infrastructure
+### 5. Login and Registration
 
-![VPC Setup](https://github.com/user-attachments/assets/5a09b7fd-2486-4bfd-a373-2e42b42a2f16)
+<p align="center">
+  <img src="docs/application/authentication.png" alt="SAATI Store Authentication" width="100%">
+</p>
 
+### 6. Final Application View
 
-![Subnets](https://github.com/user-attachments/assets/eaa76c4f-c135-4274-a5e4-86e4e2cf67cb)
+<p align="center">
+  <img src="docs/application/final-result.png" alt="SAATI Store Final Application View" width="100%">
+</p>
 
-
-![Internet Gateway](https://github.com/user-attachments/assets/5f74571f-167e-43da-bc19-8418a625e412)
-
-
-![Route Table](https://github.com/user-attachments/assets/8bec0594-954a-4cbc-b5b8-dfdb4e6dd86d)
-
-
-
-The network perimeter is isolated inside a custom Virtual Private Cloud (**VPC**) configured across 3 Availability Zones (`eu-central-1a`, `eu-central-1b`, `eu-central-1c`) to achieve high availability and fault tolerance.
-
-### 🛠 Network Configuration Details:
-* **VPC Name & ID:** `saati-vpc` (`vpc-0b8769a1e305989a8`)
-* **Internet Gateway:** `saati-igw` (`igw-0816d37006ff3667f`) providing external routing.
-* **Route Table:** `saati-RT` (`rtb-05e80b3cdf68ecc75`)
-* **Subnets Distribution:**
-  * `saati-sub-1` (`10.0.1.0/24`) – Availability Zone A
-  * `saati-sub-2` (`10.0.2.0/24`) – Availability Zone B
-  * `saati-sub-3` (`10.0.3.0/24`) – Availability Zone C
+[Back to Table of Contents](#table-of-contents)
 
 ---
 
-## ⚖️ 3. Load Balancing & Traffic Routing
+<a id="project-objectives"></a>
 
-![Load Balancer](https://github.com/user-attachments/assets/f18cacb7-3528-4ffd-97ab-33135fab9b26)
+## 🎯 Project Objectives
 
+- Design and deploy a cloud-based e-commerce platform.
+- Build a containerized application architecture.
+- Deploy application services using Amazon ECS and AWS Fargate.
+- Configure application traffic routing using an Application Load Balancer.
+- Deliver frontend content through Amazon CloudFront.
+- Integrate Amazon S3 for application and image storage.
+- Use Amazon DynamoDB for product and order data.
+- Implement user authentication using Amazon Cognito.
+- Automate CI/CD workflows using GitHub Actions.
+- Integrate security scanning into the software development lifecycle.
+- Secure GitHub-to-AWS authentication using OIDC.
+- Implement container image signing using Cosign.
+- Integrate AWS monitoring and threat detection services.
 
-![Target Groups](https://github.com/user-attachments/assets/34d0f939-4b88-413f-ada8-a4aadebacb95)
-
-
-
-Traffic distribution is managed by an **Application Load Balancer (`saati-alb`)**, listening on port `HTTP:80` and forwarding requests evenly (25% weight allocation) across specialized Target Groups.
-
-| Target Group Name | Port | Protocol | Service Function | Target Type |
-| :--- | :--- | :--- | :--- | :--- |
-| **`saati-auth-tg`** | `8081` | HTTP | Handles user auth, JWT validation, & Cognito sessions | IP |
-| **`saati-products-tg`** | `8082` | HTTP | Serves watch inventory, details, and metadata | IP |
-| **`saati-images-tg`** | `8083` | HTTP | Handles media processing and product image lookups | IP |
-| **`saati-orders-tg`** | `8084` | HTTP | Processes transactions, order state, and checkout flows | IP |
-
----
-
-## 🔄 4. CloudFront CDN & Path Behaviors
-
-![CloudFront General](https://github.com/user-attachments/assets/b5bcc1bd-47a1-4771-bf82-14cc59c4bc40)
-
-
-![CloudFront Origins](https://github.com/user-attachments/assets/635a1fcd-ceca-4ce5-818c-f3f17c640140)
-
-
-![CloudFront Behaviors](https://github.com/user-attachments/assets/fbd16be1-9cdb-4fa0-a0b1-21b6ad589f17)
-
-
-
-The **`saati-store`** CloudFront Distribution (`d28bzg8arlab4ye.cloudfront.net`) operates with 3 origins protected by **Origin Access Control (OAC)** to enforce secure access.
-
-### 📌 Path Behavior Rules:
-1. `/api/*` ➔ Origin: **`saati-alb`** | Caching: **Disabled** (`CachingDisabled`) | Viewer Policy: Redirect HTTP to HTTPS.
-2. `/products/*` ➔ Origin: **`saati-images-bucket`** | Caching: **Optimized** (`CachingOptimized`) | Viewer Policy: Redirect HTTP to HTTPS.
-3. `Default (*)` ➔ Origin: **`saati-bucket`** | Caching: **Optimized** (`CachingOptimized`) | Serves `index.html` as Default Root Object.
+[Back to Table of Contents](#table-of-contents)
 
 ---
 
-## 🐳 5. Containerized Microservices (ECS Fargate Cluster)
+<a id="architecture-overview"></a>
 
-![ECS Cluster](https://github.com/user-attachments/assets/c49104bf-702a-4396-89f0-4fccb57a625f)
+## 🏗️ Architecture Overview
 
+<p align="center">
+  <img src="docs/architecture/saati-architecture.png" alt="SAATI STORE Architecture Diagram" width="100%">
+</p>
 
-![Task Definitions](https://github.com/user-attachments/assets/3c2e3cda-bfaa-4f6e-a69c-4afad8554d72)
-
-
-![Running Tasks](https://github.com/user-attachments/assets/d9867df9-26b5-4dab-90c4-170716cc8c37)
-
-
-![Auth Task](https://github.com/user-attachments/assets/f7d8b476-8040-4fb1-8fc4-065b7468c74a)
-
-
-![Products Task](https://github.com/user-attachments/assets/0b0c4d40-9dae-458d-9d9a-de2dbcde8fd2)
-
-
-![Images Task](https://github.com/user-attachments/assets/ead8e50e-ea2f-4b05-9eac-8b73cc30408a)
-
-
-![Orders Task](https://github.com/user-attachments/assets/3d680c68-ebf9-4ca0-a03c-cb4aced19f5a)
-
-
-
-All backend microservices run serverlessly on **AWS Fargate** within the **`saati-store-cluster`**, isolated using `awsvpc` networking mode and running on `Linux/X86_64` architecture.
-
-### ⚙️ Detailed Task Specifications:
-
-#### 1. Auth Service (`saati-auth-task:9`)
-* **Resources:** `0.25 vCPU` (256 units) | `512 MiB Memory`
-* **Environment Configuration:**
-  * `AUTH_PROVIDER`: `cognito`
-  * `COGNITO_CLIENT_ID`: `6eb8pmda390b2mifetmfrha2gv`
-  * `COGNITO_USER_POOL_ID`: `eu-central-1_61kHuKfU3`
-  * `AUTH_SECRET_KEY`: `saati-prod-super-secret-hmac-key-2026`
-  * `PORT`: `8081`
-
-#### 2. Products Service (`saati-products-task:5`)
-* **Resources:** `0.25 vCPU` (256 units) | `512 MiB Memory`
-* **Environment Configuration:**
-  * `PORT`: `8082`
-  * `PRODUCTS_TABLE`: `saati_products`
-  * `S3_BUCKET_NAME`: `saati-images-bucket`
-  * `CLOUDFRONT_DOMAIN`: `d28bzg8arlab4ye.cloudfront.net`
-  * `AUTH_SECRET_KEY`: `saati-prod-super-secret-hmac-key-2026`
-
-#### 3. Images Service (`saati-images-task:4`)
-* **Resources:** `0.25 vCPU` (256 units) | `512 MiB Memory`
-* **Environment Configuration:**
-  * `PORT`: `8083`
-  * `S3_BUCKET_NAME`: `saati-images-bucket`
-  * `CLOUDFRONT_DOMAIN`: `d28bzg8arlab4ye.cloudfront.net`
-  * `AUTH_SECRET_KEY`: `saati-prod-super-secret-hmac-key-2026`
-
-#### 4. Orders Service (`saati-orders-task:5`)
-* **Resources:** `0.25 vCPU` (256 units) | `512 MiB Memory`
-* **Environment Configuration:**
-  * `PORT`: `8084`
-  * `ORDERS_TABLE`: `saati_orders`
-  * `PRODUCTS_TABLE`: `saati_products`
-  * `AUTH_SECRET_KEY`: `saati-prod-super-secret-hmac-key-2026`
-
----
-
-## 🗄️ 6. Database Schema, S3 Buckets & Container Registry
-
-![S3 Frontend Bucket](https://github.com/user-attachments/assets/1a40a421-8a21-487b-9bc6-f36b754de416)
-
-![S3 Images Bucket](https://github.com/user-attachments/assets/c3cf4ccc-ba16-4b4f-978f-ddf2fd4bd395)
-
-![DynamoDB Tables](https://github.com/user-attachments/assets/e97c1541-7110-42e8-a8c6-3b4e7ad9eea7)
-
-
-
-### 📊 Amazon DynamoDB Schema:
-* **`saati_users`:** Key Schema: `email (S)` [Partition Key] – Stores user profiles & authorization metadata.
-* **`saati_products`:** Key Schema: `productId (S)` [Partition Key] – Contains watch specifications, pricing, and stock status.
-* **`saati_orders`:** Key Schema: `orderId (S)` [Partition Key] – Tracks customer orders, items, and fulfillment state.
-
-### 📦 S3 Storage & ECR Repositories:
-* **`saati-bucket`:** Stores static frontend web files (`index.html`, `app.js`, `style.css`, `config.js`).
-* **`saati-images-bucket`:** Stores watch image assets inside the `/products/` folder hierarchy.
-* **Amazon ECR Repositories:** Encrypted private container repositories (`saati-auth`, `saati-images`, `saati-orders`, `saati-products`) backed by AES-256 encryption.
-
----
-
-## 🔒 7. Automated DevSecOps Pipeline
-
-The deployment process implements a **Security-First (DevSecOps)** approach automated via **GitHub Actions** across two dedicated workflows:
-
-### A. Continuous Integration Pipeline (CI - `develop` branch / Pull Requests):
-1. **Secret Scanning (`Gitleaks`):** Inspects codebase for leaked credentials, private keys, or API tokens.
-2. **Software Composition Analysis (`Trivy`):** Scans container dependencies and packages for `CRITICAL` or `HIGH` vulnerabilities.
-3. **Static Application Security Testing (`Semgrep`):** Analyzes source code for security anti-patterns and code flaws.
-4. **Unit Testing (`Pytest`):** Validates business logic and function execution.
-5. **Artifact Upload:** Archives security reports for compliance review.
-
-### B. Continuous Deployment Pipeline (CD - `main` branch):
-1. **OIDC Authentication (`AWS IAM Role`):** Establishes passwordless authentication between GitHub and AWS (no hardcoded credentials).
-2. **Docker Build, Push & Signing (`Cosign`):** Builds container images, pushes them to **Amazon ECR**, and cryptographically signs images.
-3. **Frontend Sync & Cache Invalidation:** Synchronizes static files to **Amazon S3** and purges **CloudFront** edge locations.
-4. **Dynamic Security Testing (`OWASP ZAP`):** Performs runtime DAST vulnerability scans against active API endpoints.
-5. **ECS Rolling Deployment:** Executes zero-downtime rolling updates to update ECS Fargate tasks seamlessly.
-
----
-
-## 🖼️ 8. Final Application Showcase
-
-Below is the complete user journey from landing on the storefront to reviewing products and managing orders:
-
-
-
-![Saati Watches Product Details Page](https://github.com/user-attachments/assets/cf3ff2e4-603a-4c6f-ae67-7535f25466f8)
-
-
-![Saati Watches Product Details Page](https://github.com/user-attachments/assets/ad4f4f00-8528-4ad1-b62a-ae942c5cb3ba)
-
-![Saati Watches Product Details Page](https://github.com/user-attachments/assets/55540397-1171-4106-9371-85a361e9eb2b)
+[Back to Table of Contents](#table-of-contents)
 
 
 ---
 
+<a id="technology-stack"></a>
 
-## 👥 Project Team & Cloud Engineering
+## 🛠️ Technology Stack
 
-### Team Members
+### ☁️ Cloud Infrastructure
 
-1. **Mohamed Mostafa** 
-2. **Zeyad Wael**
-3. **Sameh Mohamed**
-4. **Ahmed Ehab**
-5. **Samia Samy**
+<p>
+  <img src="https://img.shields.io/badge/AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS">
+  <img src="https://img.shields.io/badge/Amazon%20VPC-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon VPC">
+  <img src="https://img.shields.io/badge/Amazon_ECS-FF9900?style=for-the-badge&logo=amazonecs&logoColor=white" alt="Amazon ECS">
+  <img src="https://img.shields.io/badge/AWS_Fargate-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS Fargate">
+  <img src="https://img.shields.io/badge/Amazon_ECR-FF9900?style=for-the-badge&logo=amazonecr&logoColor=white" alt="Amazon ECR">
+  <img src="https://img.shields.io/badge/Amazon_S3-569A31?style=for-the-badge&logo=amazons3&logoColor=white" alt="Amazon S3">
+  <img src="https://img.shields.io/badge/Amazon_DynamoDB-4053D6?style=for-the-badge&logo=amazondynamodb&logoColor=white" alt="Amazon DynamoDB">
+  <img src="https://img.shields.io/badge/CloudFront-8C4FFF?style=for-the-badge&logo=amazoncloudfront&logoColor=white" alt="CloudFront">
+  <img src="https://img.shields.io/badge/Amazon_Cognito-DD344C?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon Cognito">
+  <img src="https://img.shields.io/badge/AWS_WAF-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS WAF">
+</p>
 
-### Specialization
-Cloud Infrastructure, DevSecOps, and Cloud Security
+### 🐳 Development and Containerization
 
+<p>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white" alt="Flask">
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript">
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5">
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white" alt="CSS3">
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker">
+  <img src="https://img.shields.io/badge/Docker_Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker Compose">
+</p>
+
+### 🔐 DevSecOps and Security
+
+<p>
+  <img src="https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Actions">
+  <img src="https://img.shields.io/badge/Gitleaks-8B0000?style=for-the-badge" alt="Gitleaks">
+  <img src="https://img.shields.io/badge/Trivy-1904DA?style=for-the-badge" alt="Trivy">
+  <img src="https://img.shields.io/badge/Semgrep-3B3B3B?style=for-the-badge" alt="Semgrep">
+  <img src="https://img.shields.io/badge/Cosign-5C2D91?style=for-the-badge" alt="Cosign">
+  <img src="https://img.shields.io/badge/OWASP_ZAP-00549E?style=for-the-badge&logo=owasp&logoColor=white" alt="OWASP ZAP">
+  <img src="https://img.shields.io/badge/OIDC-4A90E2?style=for-the-badge" alt="OIDC">
+  <img src="https://img.shields.io/badge/Pytest-0A9EDC?style=for-the-badge&logo=pytest&logoColor=white" alt="Pytest">
+</p>
+
+### 📊 Monitoring and Threat Detection
+
+<p>
+  <img src="https://img.shields.io/badge/Amazon_CloudWatch-FF4F8B?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon CloudWatch">
+  <img src="https://img.shields.io/badge/AWS_CloudTrail-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="AWS CloudTrail">
+  <img src="https://img.shields.io/badge/Amazon_GuardDuty-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon GuardDuty">
+  <img src="https://img.shields.io/badge/Amazon%20SNS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white" alt="Amazon SNS">
+</p>
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="technical-skills"></a>
+
+## 💡 Technical Skills
+
+### Cloud Computing and AWS
+
+- AWS Cloud Architecture
+- Cloud Infrastructure Deployment
+- Amazon VPC Configuration
+- Subnet and Availability Zone Design
+- Internet Gateway and Routing
+- Security Group Configuration
+- Amazon ECS and Fargate Deployment
+- Application Load Balancing
+- Amazon S3 Storage Management
+- DynamoDB Integration
+- CloudFront Distribution
+
+### Containerization and Deployment
+
+- Docker Containerization
+- Docker Image Management
+- Amazon ECR
+- Container Orchestration
+- ECS Task Definitions
+- ECS Service Deployment
+- Container Image Signing
+
+### DevSecOps and Cybersecurity
+
+- CI/CD Pipeline Automation
+- DevSecOps Implementation
+- Secrets Detection
+- Software Composition Analysis (SCA)
+- Static Application Security Testing (SAST)
+- Dynamic Application Security Testing (DAST)
+- Vulnerability Assessment
+- IAM and OIDC Authentication
+- Container Supply Chain Security
+
+### Monitoring and Operations
+
+- CloudWatch Logging
+- CloudTrail Activity Monitoring
+- GuardDuty Threat Detection
+- SNS Security Notifications
+- Cloud Monitoring and Alerting
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="aws-infrastructure"></a>
+
+## ☁️ AWS Infrastructure
+
+### 1. AWS Region and VPC
+
+The infrastructure is deployed in the AWS Frankfurt Region.
+
+**VPC Configuration**
+
+| Parameter | Value |
+|---|---|
+| VPC Name | `saati-vpc` |
+| CIDR Block | `10.0.0.0/16` |
+| AWS Region | `eu-central-1` |
+| Internet Gateway | `saati-igw` |
+| Availability Zones | 3 |
+
+The architecture uses three public subnets distributed across:
+
+- `eu-central-1a`
+- `eu-central-1b`
+- `eu-central-1c`
+
+### 2. Internet Gateway
+
+The Internet Gateway named `saati-igw` is included in the VPC architecture to provide internet connectivity through the configured routing.
+
+### 3. Amazon ECS and AWS Fargate
+
+Amazon Elastic Container Service manages the application's containerized workloads.
+
+**ECS Cluster:**
+
+`saati-store-cluster`
+
+**Compute Platform:**
+
+AWS Fargate
+
+**Application Services:**
+
+| ECS Service | Responsibility |
+|---|---|
+| `saati-auth` | Authentication |
+| `saati-products` | Product Management |
+| `saati-images` | Image Management |
+| `saati-orders` | Order Management |
+
+The architecture depicts these application services across three Availability Zones.
+
+### 4. Application Load Balancer
+
+The Application Load Balancer named `saati-alb` distributes incoming application requests to the appropriate backend services.
+
+**Path-Based Routing**
+
+| API Path | Backend Service |
+|---|---|
+| `/api/auth/*` | Authentication |
+| `/api/products/*` | Products |
+| `/api/images/*` | Images |
+| `/api/orders/*` | Orders |
+
+### 5. Amazon ECR
+
+Amazon Elastic Container Registry stores Docker images used by the application services.
+
+The CI/CD pipeline builds container images and pushes them to ECR.
+
+Cosign is integrated into the image delivery workflow to sign container images.
+
+### 6. Amazon S3
+
+The project uses two S3 storage components:
+
+**Frontend Bucket**
+
+Stores static frontend application files.
+
+**Images Bucket**
+
+Stores product images used by the e-commerce application.
+
+### 7. Amazon CloudFront
+
+Amazon CloudFront acts as the Content Delivery Network (CDN).
+
+It delivers frontend content and participates in the application request flow.
+
+The deployment pipeline also triggers CloudFront cache invalidation after frontend synchronization.
+
+### 8. Amazon DynamoDB
+
+Amazon DynamoDB provides NoSQL data storage for the Products and Orders components.
+
+### 9. Amazon Cognito
+
+Amazon Cognito User Pool provides the user authentication component.
+
+The authentication flow includes:
+
+- User Registration
+- User Sign-In
+- JWT Token Generation
+- JWT Token Verification
+
+### 10. AWS WAF
+
+AWS Web Application Firewall is included in the architecture to provide web application traffic protection.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="application-architecture"></a>
+
+## 🔄 Application Architecture
+
+The application follows a service-oriented architecture consisting of four backend components.
+
+### Authentication Service
+
+Responsible for authentication-related application requests.
+
+### Products Service
+
+Responsible for product-related operations and product data access.
+
+### Images Service
+
+Responsible for image-related application operations and product image handling.
+
+### Orders Service
+
+Responsible for customer order operations.
+
+### Customer Request Flow
+
+1. The customer accesses the frontend over HTTPS.
+2. CloudFront delivers frontend content.
+3. The frontend communicates with backend APIs.
+4. The Application Load Balancer routes incoming API requests.
+5. The appropriate ECS service processes each request.
+6. Backend services interact with the relevant AWS storage and database services.
+7. Cognito supports authentication and JWT-based identity verification.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="devsecops-pipeline"></a>
+
+## 🔐 DevSecOps Pipeline
+
+The project integrates security practices into the CI/CD lifecycle using GitHub Actions.
+
+The pipeline consists of two main stages:
+
+- Continuous Integration (CI)
+- Continuous Deployment (CD)
+
+### 1. Continuous Integration (CI)
+
+The CI workflow is designed to run on the development branch and pull requests targeting the main branch.
+
+**CI Pipeline Stages**
+
+| Step | Tool | Function |
+|---|---|---|
+| 1 | Gitleaks | Secrets Scanning |
+| 2 | Trivy | Dependency Vulnerability Scanning |
+| 3 | Semgrep | Static Code Analysis |
+| 4 | Pytest | Automated Unit Testing |
+| 5 | GitHub Actions | Security Report Upload |
+
+#### Gitleaks – Secrets Scanning
+
+Scans the source code repository for accidentally exposed credentials and sensitive information.
+
+#### Trivy – Software Composition Analysis
+
+Scans project dependencies and filesystem components for known vulnerabilities.
+
+The pipeline is configured to focus on HIGH and CRITICAL severity findings, as represented in the project architecture.
+
+#### Semgrep – SAST
+
+Performs static source code analysis to identify potential security issues.
+
+#### Pytest – Automated Testing
+
+Executes automated unit tests to validate application functionality.
+
+#### Security Reports
+
+The workflow uploads generated security reports as GitHub Actions artifacts.
+
+### 2. Continuous Deployment (CD)
+
+The CD workflow is designed for the main branch.
+
+**CD Pipeline Stages**
+
+| Step | Technology | Function |
+|---|---|---|
+| 1 | AWS OIDC | AWS Authentication |
+| 2 | Docker | Container Image Build |
+| 3 | Amazon ECR | Image Registry |
+| 4 | Cosign | Image Signing |
+| 5 | Amazon S3 | Frontend Synchronization |
+| 6 | CloudFront | Cache Invalidation |
+| 7 | OWASP ZAP | Dynamic Security Testing |
+
+#### AWS OIDC Integration
+
+GitHub Actions uses OpenID Connect (OIDC) to assume an AWS IAM role.
+
+This approach avoids relying on long-lived AWS access keys stored in GitHub repository secrets.
+
+#### Docker Build and Image Publishing
+
+Docker builds application container images.
+
+The images are pushed to Amazon ECR for use by the container deployment environment.
+
+#### Cosign Image Signing
+
+Cosign signs container images to help establish image authenticity and integrity.
+
+#### S3 Synchronization
+
+The deployment workflow synchronizes frontend files with the Amazon S3 frontend bucket.
+
+#### CloudFront Invalidation
+
+After frontend synchronization, CloudFront cache invalidation is triggered to make updated content available.
+
+#### OWASP ZAP – DAST
+
+OWASP ZAP performs Dynamic Application Security Testing against the deployed application.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="security-implementation"></a>
+
+## 🛡️ Security Implementation
+
+Security is incorporated into multiple layers of the project architecture.
+
+### Identity and Access Management
+
+- AWS IAM Roles
+- GitHub OIDC Authentication
+- Temporary AWS Credentials
+
+### Application Security
+
+- Amazon Cognito
+- JWT-Based Authentication
+- AWS WAF
+
+### Source Code Security
+
+- Gitleaks
+- Semgrep
+- Trivy
+
+### Container Security
+
+- Docker Image Management
+- Amazon ECR
+- Cosign Image Signing
+
+### Application Security Testing
+
+- Pytest
+- OWASP ZAP
+
+### Infrastructure Monitoring
+
+- CloudTrail
+- CloudWatch
+- GuardDuty
+- SNS
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="monitoring-and-threat-detection"></a>
+
+## 📊 Monitoring and Threat Detection
+
+The architecture integrates AWS monitoring and security services to provide visibility into application and infrastructure activities.
+
+### Amazon CloudWatch
+
+Used for collecting and monitoring application and container logs.
+
+### AWS CloudTrail
+
+Provides visibility into AWS account activity and API events.
+
+### Amazon GuardDuty
+
+Provides threat detection capabilities by analyzing supported AWS data sources.
+
+### Amazon SNS
+
+Provides a notification mechanism for security alerts and monitoring events.
+
+### CloudWatch Alarms
+
+Used to monitor configured metrics and generate alerts when defined conditions are met.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="deployment-workflow"></a>
+
+## 🚀 Deployment Workflow
+
+The deployment architecture describes the following lifecycle:
+
+1. Developer pushes code to GitHub.
+2. GitHub Actions starts the CI workflow.
+3. Gitleaks performs secret scanning.
+4. Trivy checks dependencies for vulnerabilities.
+5. Semgrep performs static code analysis.
+6. Pytest executes unit tests.
+7. Security reports are uploaded.
+8. GitHub Actions assumes the AWS IAM role using OIDC.
+9. Docker builds container images.
+10. Container images are pushed to Amazon ECR.
+11. Cosign signs container images.
+12. Frontend files are synchronized with Amazon S3.
+13. CloudFront cache invalidation is triggered.
+14. OWASP ZAP performs dynamic application security testing.
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="project-structure"></a>
+
+## 📁 Project Structure
+
+The following is a suggested documentation structure. Adjust filenames to match the actual repository.
+
+```text
+SAATI_STORE/
+│
+├── backend/
+│
+├── frontend/
+│
+├── tests/
+│
+├── .github/
+│   └── workflows/
+│
+├── docs/
+│   ├── architecture/
+│   │   └── saati-architecture.png
+│   │
+│   ├── application/
+│   │   ├── homepage.png
+│   │   ├── products.png
+│   │   ├── product-details.png
+│   │   ├── cart.png
+│   │   ├── authentication.png
+│   │   └── final-result.png
+│   │
+│   └── screenshots/
+│       ├── vpc.png
+│       ├── subnets.png
+│       ├── ecs.png
+│       ├── ecs-services.png
+│       ├── alb.png
+│       ├── ecr.png
+│       ├── s3.png
+│       ├── cloudfront.png
+│       ├── dynamodb.png
+│       ├── cognito.png
+│       ├── cloudwatch.png
+│       └── guardduty.png
+│
+├── app.js
+├── app.py
+├── docker-compose.yml
+└── README.md
+```
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+
+<a id="aws-infrastructure-screenshots"></a>
+
+## 📸 AWS Infrastructure Screenshots
+
+Add screenshots from the actual AWS Console to demonstrate the deployed infrastructure.
+
+### 1. VPC Configuration
+
+![VPC Configuration](docs/screenshots/vpc.png)
+
+### 2. Subnets and Availability Zones
+
+![Subnets and Availability Zones](docs/screenshots/subnets.png)
+
+### 3. ECS Cluster
+
+![ECS Cluster](docs/screenshots/ecs.png)
+
+### 4. ECS Services
+
+![ECS Services](docs/screenshots/ecs-services.png)
+
+### 5. Application Load Balancer
+
+![Application Load Balancer](docs/screenshots/alb.png)
+
+### 6. Amazon ECR
+
+![Amazon ECR](docs/screenshots/ecr.png)
+
+### 7. Amazon S3
+
+![Amazon S3](docs/screenshots/s3.png)
+
+### 8. Amazon CloudFront
+
+![Amazon CloudFront](docs/screenshots/cloudfront.png)
+
+### 9. Amazon DynamoDB
+
+![Amazon DynamoDB](docs/screenshots/dynamodb.png)
+
+### 10. Amazon Cognito
+
+![Amazon Cognito](docs/screenshots/cognito.png)
+
+### 11. Amazon CloudWatch
+
+![Amazon CloudWatch](docs/screenshots/cloudwatch.png)
+
+### 12. Amazon GuardDuty
+
+![Amazon GuardDuty](docs/screenshots/guardduty.png)
+
+[Back to Table of Contents](#table-of-contents)
+
+---
+## 👥 Team Members
+
+- Mohamed Mostafa
+- Ziad Wael
+- Samia Samy
+- Sameh Mohamed
+- Ahmed Ehab
+---
+
+<a id="project-status"></a>
+
+## 📌 Project Status
+
+SAATI STORE documents a cloud-native e-commerce architecture with containerized application services and a security-focused DevSecOps delivery pipeline.
+
+The documentation covers:
+
+- AWS infrastructure architecture.
+- Containerized application services.
+- CI/CD pipeline design.
+- Automated security scanning.
+- Container image signing.
+- Cloud monitoring and threat detection.
+
+Actual deployment configurations, execution evidence, and AWS Console screenshots should be added as implementation details are verified.
+
+---
+
+<p align="center">
+  <strong>SAATI STORE</strong>
+  <br>
+  Secure Cloud Applications, DevOps & Compliance by Design
+  <br><br>
+  Built with AWS | Docker | GitHub Actions | DevSecOps
+</p>
