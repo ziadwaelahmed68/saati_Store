@@ -49,6 +49,10 @@
 
 SAATI STORE is a cloud-native e-commerce application designed to demonstrate the implementation of secure, scalable, and containerized applications using Amazon Web Services (AWS).
 
+
+ https://github.com/user-attachments/assets/41136da3-9956-4bed-8d5f-92eaff968c8c
+
+
 The project combines cloud infrastructure, containerization, automated deployment, and DevSecOps security practices into a unified architecture.
 
 The backend is organized into four independent application services:
@@ -91,7 +95,7 @@ This section showcases the SAATI STORE e-commerce application interface and its 
 ### 1. Homepage
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/ca76c075-e5a5-456f-998d-805ad77ae2d1" alt="SAATI Store Homepage" width="100%">
+  <img width="1900" height="872" alt="Screenshot 2026-12-08 135415" src="https://github.com/user-attachments/assets/ac201a85-7d76-4c73-b644-2964ec8f91dc" />
 </p>
 
 ### 2. Products Page
@@ -106,7 +110,7 @@ This section showcases the SAATI STORE e-commerce application interface and its 
   <img src="https://github.com/user-attachments/assets/705eabde-c966-41a6-80fc-a819e13e2d46" alt="SAATI Store Product Details" width="100%">
 </p>
 
-### 4. Shopping Cart
+### 4. Checkout Page
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/ef6e1d63-9fa0-434b-a1f1-8cd1a45f45dc" alt="SAATI Store Shopping Cart" width="100%">
@@ -118,7 +122,7 @@ This section showcases the SAATI STORE e-commerce application interface and its 
   <img src="https://github.com/user-attachments/assets/49b2c505-81b5-42a5-b407-137fa8dbe003" alt="SAATI Store Authentication" width="100%">
 </p>
 
-### 6. Final Application View
+### 6. Orders Page
 
 <p align="center">
   <img src="https://github.com/user-attachments/assets/09fa131b-527c-41aa-b6d4-2bcc1c955f83" alt="SAATI Store Final Application View" width="100%">
@@ -446,7 +450,7 @@ The CI workflow is designed to run on the development branch and pull requests t
 | 2 | Trivy | Dependency Vulnerability Scanning |
 | 3 | Semgrep | Static Code Analysis |
 | 4 | Pytest | Automated Unit Testing |
-| 5 | GitHub Actions | Security Report Upload |
+| 5 | Security Reports | Security Report Upload |
 
 #### Gitleaks – Secrets Scanning
 
@@ -649,6 +653,9 @@ SAATI_STORE/
 │   │   ├── authentication.png
 │   │   └── final-result.png
 │   │
+│   ├── video/
+│   │   ├── Presentation Video.mp4
+│   │
 │   └── screenshots/
 │       ├── vpc.png
 │       ├── subnets.png
@@ -734,11 +741,11 @@ Add screenshots from the actual AWS Console to demonstrate the deployed infrastr
 ---
 ## 👥 Team Members
 
-- Mohamed Mostafa
-- Ziad Wael
-- Samia Samy
-- Sameh Mohamed
-- Ahmed Ehab
+- Mohamed Mostafa Abdelgwad
+- Ziad Wael Ahmed
+- Samia Samy Mohamed
+- Sameh Mohamed Abdelmageed
+- Ahmed Ehab Ahmed
 ---
 
 <a id="project-status"></a>
