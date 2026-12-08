@@ -745,7 +745,7 @@ Add screenshots from the actual AWS Console to demonstrate the deployed infrastr
 - Ziad Wael Ahmed
 - Samia Samy Mohamed
 - Sameh Mohamed Abdelmageed
-- Ahmed Ehab Ahmed
+- Ahmed Ehab Ahmed Alfeky
 ---
 
 <a id="project-status"></a>
