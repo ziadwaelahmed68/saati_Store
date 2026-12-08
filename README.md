@@ -91,7 +91,7 @@ This section showcases the SAATI STORE e-commerce application interface and its 
 ### 1. Homepage
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/96b7b50f-102f-49e6-8c6f-86c38499921f" alt="SAATI Store Homepage" width="100%">
+  <img src="https://github.com/user-attachments/assets/ca76c075-e5a5-456f-998d-805ad77ae2d1" alt="SAATI Store Homepage" width="100%">
 </p>
 
 ### 2. Products Page
