@@ -17,11 +17,18 @@
 </p>
 
 
+## 📊 Project Infographic
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/fe4267b7-28a0-4b01-97d1-cb7fc8463425" alt="SAATI STORE Project Infographic" width="100%">
+</p>
+
+---
+
 ## 📌 Table of Contents
 
 - [Project Overview](#project-overview)
 - [Project Screenshots](#project-screenshots)
-- [Project Objectives](#project-objectives)
 - [Architecture Overview](#architecture-overview)
 - [Technology Stack](#technology-stack)
 - [Technical Skills](#technical-skills)
@@ -84,37 +91,37 @@ This section showcases the SAATI STORE e-commerce application interface and its 
 ### 1. Homepage
 
 <p align="center">
-  <img src="docs/application/homepage.png" alt="SAATI Store Homepage" width="100%">
+  <img src="https://github.com/user-attachments/assets/ca76c075-e5a5-456f-998d-805ad77ae2d1" alt="SAATI Store Homepage" width="100%">
 </p>
 
 ### 2. Products Page
 
 <p align="center">
-  <img src="docs/application/products.png" alt="SAATI Store Products Page" width="100%">
+  <img src="https://github.com/user-attachments/assets/1c07c3ba-fc88-4491-9894-6aa523436570" alt="SAATI Store Products Page" width="100%">
 </p>
 
 ### 3. Product Details
 
 <p align="center">
-  <img src="docs/application/product-details.png" alt="SAATI Store Product Details" width="100%">
+  <img src="https://github.com/user-attachments/assets/705eabde-c966-41a6-80fc-a819e13e2d46" alt="SAATI Store Product Details" width="100%">
 </p>
 
 ### 4. Shopping Cart
 
 <p align="center">
-  <img src="docs/application/cart.png" alt="SAATI Store Shopping Cart" width="100%">
+  <img src="https://github.com/user-attachments/assets/ef6e1d63-9fa0-434b-a1f1-8cd1a45f45dc" alt="SAATI Store Shopping Cart" width="100%">
 </p>
 
 ### 5. Login and Registration
 
 <p align="center">
-  <img src="docs/application/authentication.png" alt="SAATI Store Authentication" width="100%">
+  <img src="https://github.com/user-attachments/assets/49b2c505-81b5-42a5-b407-137fa8dbe003" alt="SAATI Store Authentication" width="100%">
 </p>
 
 ### 6. Final Application View
 
 <p align="center">
-  <img src="docs/application/final-result.png" alt="SAATI Store Final Application View" width="100%">
+  <img src="https://github.com/user-attachments/assets/09fa131b-527c-41aa-b6d4-2bcc1c955f83" alt="SAATI Store Final Application View" width="100%">
 </p>
 
 [Back to Table of Contents](#table-of-contents)
@@ -148,7 +155,7 @@ This section showcases the SAATI STORE e-commerce application interface and its 
 ## 🏗️ Architecture Overview
 
 <p align="center">
-  <img src="docs/architecture/saati-architecture.png" alt="SAATI STORE Architecture Diagram" width="100%">
+  <img src="https://github.com/user-attachments/assets/1d4a3591-06ad-4da9-a3b8-4de11c349e7a" alt="SAATI STORE Architecture Diagram" width="100%">
 </p>
 
 [Back to Table of Contents](#table-of-contents)
@@ -674,51 +681,53 @@ Add screenshots from the actual AWS Console to demonstrate the deployed infrastr
 
 ### 1. VPC Configuration
 
-![VPC Configuration](docs/screenshots/vpc.png)
+![VPC Configuration](https://github.com/user-attachments/assets/eca290b7-04ef-4187-9d4a-bf3ba7e975a1)
+
 
 ### 2. Subnets and Availability Zones
 
-![Subnets and Availability Zones](docs/screenshots/subnets.png)
+![Subnets and Availability Zones](https://github.com/user-attachments/assets/313cb5d5-7e4e-4aef-81d5-d2acdc7bd341)
+
 
 ### 3. ECS Cluster
 
-![ECS Cluster](docs/screenshots/ecs.png)
-
-### 4. ECS Services
-
-![ECS Services](docs/screenshots/ecs-services.png)
+![ECS Cluster](https://github.com/user-attachments/assets/a2c166ee-244f-4782-8d42-8e80fbba84ea)
 
 ### 5. Application Load Balancer
 
-![Application Load Balancer](docs/screenshots/alb.png)
+![Application Load Balancer](https://github.com/user-attachments/assets/3fed6583-08a3-4360-bb78-39aabe8a381b)
 
 ### 6. Amazon ECR
 
-![Amazon ECR](docs/screenshots/ecr.png)
+![Amazon ECR](https://github.com/user-attachments/assets/c6ca2b9e-84fc-48b9-8eef-4b2345a8c210)
 
 ### 7. Amazon S3
 
-![Amazon S3](docs/screenshots/s3.png)
+#### Frontend Bucket
+![Amazon S3 – Frontend Bucket](https://github.com/user-attachments/assets/ad0a3a8f-ba5e-49d6-b1b5-defcc321536b)
+
+#### Products Bucket
+![Amazon S3 – Products Bucket](https://github.com/user-attachments/assets/e428b6a1-aa52-46b8-b23b-ecac4e3bd4ee)
 
 ### 8. Amazon CloudFront
 
-![Amazon CloudFront](docs/screenshots/cloudfront.png)
+![Amazon CloudFront](https://github.com/user-attachments/assets/c3ef641c-902c-4f83-a669-f3039b75cb84)
 
 ### 9. Amazon DynamoDB
 
-![Amazon DynamoDB](docs/screenshots/dynamodb.png)
+![Amazon DynamoDB](https://github.com/user-attachments/assets/7c6b0a1f-7c79-48d7-8511-670f7fad8cf1)
 
 ### 10. Amazon Cognito
 
-![Amazon Cognito](docs/screenshots/cognito.png)
+![Amazon Cognito](https://github.com/user-attachments/assets/e09a11bd-fe05-427a-995d-f822ed257e2b)
 
 ### 11. Amazon CloudWatch
 
-![Amazon CloudWatch](docs/screenshots/cloudwatch.png)
+![Amazon CloudWatch](https://github.com/user-attachments/assets/ccadd658-121e-4596-9d43-da68be1f2e64)
 
-### 12. Amazon GuardDuty
+### 12. AWS CloudTrail
 
-![Amazon GuardDuty](docs/screenshots/guardduty.png)
+![AWS CloudTrail](https://github.com/user-attachments/assets/90eea025-b5ab-4be1-9ebe-a9abadbeaf6e)
 
 [Back to Table of Contents](#table-of-contents)
 
